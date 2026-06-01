@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane prefHeight="600.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistem.SistemKontrol">
+    <children>
+
+        <VBox fx:id="paneliGiris" alignment="CENTER" spacing="15.0" style="-fx-background-color: #f4f4f4;">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <children>
+                <Label text="ÜNİVERSİTE SİSTEM GİRİŞİ" style="-fx-font-weight: bold; -fx-font-size: 18px;"/>
+                <TextField fx:id="txtKullaniciAdi" maxWidth="220.0" promptText="Kullanıcı Adı" />
+                <PasswordField fx:id="txtSifre" maxWidth="220.0" promptText="Şifre" />
+                <Button onAction="#girisYap" text="Giriş Yap" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 14px;" />
+                <Label fx:id="lblGirisDurumu" textFill="RED" />
+            </children>
+        </VBox>
+
+        <VBox fx:id="paneliAna" spacing="15.0" style="-fx-background-color: #ffffff;" visible="false">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <children>
+                <Label text="Üniversite Yönetim Ortak Kontrol Paneli" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+
+                <VBox fx:id="kutuAdminIslemleri" spacing="8.0" style="-fx-border-color: #3F51B5; -fx-padding: 10; -fx-border-radius: 5;" visible="false" managed="false">
+                    <children>
+                        <Label text="Yeni Kullanıcı Hesabı Tanımla (Admin Yetkisi)" style="-fx-font-weight: bold; -fx-text-fill: #3F51B5;"/>
+                        <HBox spacing="10.0">
+                            <children>
+                                <TextField fx:id="txtYeniHesapAdi" promptText="Kullanıcı Adı / Öğrenci No" HBox.hgrow="ALWAYS"/>
+                                <TextField fx:id="txtYeniHesapSifre" promptText="Şifre" HBox.hgrow="ALWAYS"/>
+                                <ComboBox fx:id="comboRol" prefWidth="120.0" />
+                                <Button onAction="#kullaniciEkle" text="Hesap Oluştur" style="-fx-background-color: #3F51B5; -fx-text-fill: white;" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <HBox fx:id="kutuHocaIslemleri" spacing="15.0" VBox.vgrow="NEVER" visible="false" managed="false">
+                    <children>
+                        <VBox spacing="8.0" style="-fx-border-color: #cccccc; -fx-padding: 10; -fx-border-radius: 5;" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Yeni Ders Ekle" style="-fx-font-weight: bold;"/>
+                                <TextField fx:id="txtDersKodu" promptText="Ders Kodu (Örn: MAT101)" />
+                                <TextField fx:id="txtDersAdi" promptText="Ders Adı" />
+                                <Button onAction="#dersOlustur" text="Ders Oluştur" style="-fx-background-color: #2196F3; -fx-text-fill: white;" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="8.0" style="-fx-border-color: #cccccc; -fx-padding: 10; -fx-border-radius: 5;" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Öğrenci Notu Gir" style="-fx-font-weight: bold;"/>
+                                <TextField fx:id="txtOgrenciNo" promptText="Öğrenci Numarası" />
+                                <TextField fx:id="txtHedefDersKodu" promptText="Ders Kodu" />
+                                <TextField fx:id="txtSinavNotu" promptText="Sınav Notu" />
+                                <Button onAction="#notuKaydet" text="Notu Kaydet" style="-fx-background-color: #FF9800; -fx-text-fill: white;" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <HBox spacing="10.0">
+                    <children>
+                        <Button onAction="#dersleriListele" text="Dersleri Listele" style="-fx-background-color: #9C27B0; -fx-text-fill: white;" />
+                        <Button fx:id="btnButunNotlar" onAction="#notlariListele" text="Bütün Notları Göster" style="-fx-background-color: #607D8B; -fx-text-fill: white;" visible="false" managed="false"/>
+                        <Button onAction="#notlariListele" text="Notlarımı Göster" style="-fx-background-color: #E91E63; -fx-text-fill: white;" />
+                    </children>
+                </HBox>
+
+                <Label text="İşlem Sonuçları ve Çıktı Ekranı:" style="-fx-font-weight: bold;"/>
+                <TextArea fx:id="txtAlanLog" editable="false" prefHeight="220.0" style="-fx-font-family: 'Courier New';" VBox.vgrow="ALWAYS" />
+            </children>
+        </VBox>
+
+    </children>
+</StackPane>
